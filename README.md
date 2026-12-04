@@ -3,6 +3,8 @@
 Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks.
 (There is also a [Jinja2/Flask version here](https://github.com/mikeckennedy/jinja_partials).)
 
+**Consider chameleon-rs.** This project is still maintained and works as it always has, but we now recommend [chameleon-rs](https://github.com/mikeckennedy/chameleon-rs) for new and existing apps. It renders partials natively at about 10x the speed of this package, fixes a number of long-standing Chameleon bugs, and includes this package's functionality as `chameleon_rs.partials`. If you'd rather not change your code, a single `chameleon_rs.compat.install()` call at startup runs your existing `chameleon_partials` app on chameleon-rs.
+
 ## Overview
 
 When building real-world web apps with Chameleon, it's easy to end up with repeated HTML fragments.
