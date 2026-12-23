@@ -33,11 +33,59 @@
     ]
   },
   {
-    "objectID": "reference/render_partial.html",
-    "href": "reference/render_partial.html",
+    "objectID": "reference/render_partial.html#parameters",
+    "href": "reference/render_partial.html#parameters",
     "title": "render_partial()",
-    "section": "",
-    "text": "Render a partial template to an HTML fragment.\n\n\nUsage\nSource\n\n\nrender_partial(template_file, **template_data)\n\n\nLooks up template_file in the folder registered with register_extensions and renders it with the supplied keyword arguments as its model. render_partial is injected into the model automatically, so a partial can render further nested partials. The fragment is rendered as text (str); any bytes values in the model are decoded as UTF-8.\n\n\nParameters\n\n\ntemplate_file: str\n\nPath to the partial, relative to the registered templates folder, for example shared/partials/video_image.pt.\n\n**template_data: Any\n\nKeyword arguments passed to the template as its model (the variables the template can reference). Values may be any Python objects your template expressions use. The name encoding is reserved and cannot be used; translate, target_language, and repeat have special meaning to Chameleon.\n\n\n\n\n\nReturns\n\n\n HTML\n\nAn HTML wrapper whose __html__ method yields the rendered markup as safe, pre-escaped HTML.\n\n\n\n\n\nRaises\n\n\n PartialsException\n\nIf register_extensions has not been called yet.\n\n ValueError\n\nRaised as Chameleon raises it for a missing file (Template not found: ...) when template_file does not name a regular file under the registered folder: a missing file, a folder, or a name that would reach outside the folder (an absolute path, a .. out of the folder, or a package:path spec).\n\n\n\n\n\nNote\nSurrounding whitespace is stripped and ./, //, and a .. that stays inside the folder are normalized away, so every spelling of a file compiles and caches one template. Distinct case spellings on a case-insensitive filesystem (macOS, Windows) still cache separately. The check that keeps a name inside the folder is lexical, so a symlink inside the folder is still followed.\nChoose the partial in your code, never from request data. If a request picks the fragment, map the request value to a name you wrote (PARTIALS = {'card': 'partials/card.pt'}) instead of building the path from it, and pass the model as named keyword arguments rather than spreading a request’s parameters into it (render_partial(name, **request.params) lets a parameter replace a name the template relies on, such as render_partial itself).\n\n\nExamples\nimport chameleon_partials\n\nchameleon_partials.register_extensions('path/to/templates')\nhtml = chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah', age=32)\nprint(html.html_text)",
+    "section": "Parameters",
+    "text": "Parameters\n\n\ntemplate_file: str\n\nPath to the partial, relative to the registered templates folder, for example shared/partials/video_image.pt.\n\n**template_data: Any\n\nKeyword arguments passed to the template as its model (the variables the template can reference). Values may be any Python objects your template expressions use. The name encoding is reserved and cannot be used; translate, target_language, and repeat have special meaning to Chameleon.",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "render_partial"
+    ]
+  },
+  {
+    "objectID": "reference/render_partial.html#returns",
+    "href": "reference/render_partial.html#returns",
+    "title": "render_partial()",
+    "section": "Returns",
+    "text": "Returns\n\n\n HTML\n\nAn HTML wrapper whose __html__ method yields the rendered markup as safe, pre-escaped HTML.",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "render_partial"
+    ]
+  },
+  {
+    "objectID": "reference/render_partial.html#raises",
+    "href": "reference/render_partial.html#raises",
+    "title": "render_partial()",
+    "section": "Raises",
+    "text": "Raises\n\n\n PartialsException\n\nIf register_extensions has not been called yet.\n\n ValueError\n\nRaised as Chameleon raises it for a missing file (Template not found: ...) when template_file does not name a regular file under the registered folder: a missing file, a folder, or a name that would reach outside the folder (an absolute path, a .. out of the folder, or a package:path spec).",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "render_partial"
+    ]
+  },
+  {
+    "objectID": "reference/render_partial.html#note",
+    "href": "reference/render_partial.html#note",
+    "title": "render_partial()",
+    "section": "Note",
+    "text": "Note\nSurrounding whitespace is stripped and ./, //, and a .. that stays inside the folder are normalized away, so every spelling of a file compiles and caches one template. Distinct case spellings on a case-insensitive filesystem (macOS, Windows) still cache separately. The check that keeps a name inside the folder is lexical, so a symlink inside the folder is still followed.\nChoose the partial in your code, never from request data. If a request picks the fragment, map the request value to a name you wrote (PARTIALS = {'card': 'partials/card.pt'}) instead of building the path from it, and pass the model as named keyword arguments rather than spreading a request’s parameters into it (render_partial(name, **request.params) lets a parameter replace a name the template relies on, such as render_partial itself).",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "render_partial"
+    ]
+  },
+  {
+    "objectID": "reference/render_partial.html#examples",
+    "href": "reference/render_partial.html#examples",
+    "title": "render_partial()",
+    "section": "Examples",
+    "text": "Examples\nimport chameleon_partials\n\nchameleon_partials.register_extensions('path/to/templates')\nhtml = chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah', age=32)\nprint(html.html_text)",
     "crumbs": [
       "API Reference",
       "Rendering partials",
@@ -49,44 +97,99 @@
     "href": "reference/index.html",
     "title": "API Reference",
     "section": "",
-    "text": "The complete public API of chameleon_partials: register the extension, render partial templates, share render_partial with your view models, and handle errors.\n\n\nSetup\n\nRegister chameleon_partials with Chameleon. Call this once at application startup.\n\n\nregister_extensions()\n\nRegister chameleon_partials with Chameleon so partials can be rendered.\n\n\n\n\nRendering partials\n\nRender partial templates and expose render_partial to your view models.\n\n\nrender_partial()\n\nRender a partial template to an HTML fragment.\n\nextend_model()\n\nAdd render_partial to a view model so templates can call it.\n\n\n\n\nExceptions\n\nErrors raised by the library.\n\n\nPartialsException\n\nRaised when chameleon_partials is configured or used incorrectly.",
+    "text": "The complete public API of chameleon_partials: register the extension, render partial templates, share render_partial with your view models, and handle errors.",
     "crumbs": [
       "API Reference",
       "API Index"
     ]
   },
   {
-    "objectID": "reference/PartialsException.html",
-    "href": "reference/PartialsException.html",
-    "title": "PartialsException",
-    "section": "",
-    "text": "Raised when chameleon_partials is configured or used incorrectly.\n\n\nUsage\nSource\n\n\nPartialsException()\n\n\nExamples include registering with a missing template folder, rendering a partial before calling register_extensions, or passing a non-dictionary model to extend_model. Errors raised by Chameleon itself, such as the ValueError for a missing template file, are propagated unchanged rather than wrapped in this type.\n\n\nExamples\nimport chameleon_partials\n\ntry:\n    chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah')\nexcept chameleon_partials.PartialsException:\n    # register_extensions() has not been called yet; do that at startup.\n    raise\nexcept ValueError:\n    # Chameleon's own error: the template file is missing or outside the folder.\n    raise",
+    "objectID": "reference/index.html#setup",
+    "href": "reference/index.html#setup",
+    "title": "API Reference",
+    "section": "Setup",
+    "text": "Setup\n\nRegister chameleon_partials with Chameleon. Call this once at application startup.\n\n\nregister_extensions()\n\nRegister chameleon_partials with Chameleon so partials can be rendered.",
     "crumbs": [
       "API Reference",
-      "Exceptions",
-      "PartialsException"
+      "API Index"
     ]
   },
   {
-    "objectID": "license.html",
-    "href": "license.html",
-    "title": "License",
-    "section": "",
-    "text": "▶\n    License features — MIT License\n\n\n\n\n\nPermissions\n\nCommercial use\nModification\nDistribution\nPrivate use\n\n\nConditions\n\nLicense and copyright notice\n\n\nLimitations\n\nLiability\nWarranty\n\n\n\n\nMIT License\n\nCopyright (c) 2021 Michael Kennedy\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    "objectID": "reference/index.html#rendering-partials",
+    "href": "reference/index.html#rendering-partials",
+    "title": "API Reference",
+    "section": "Rendering partials",
+    "text": "Rendering partials\n\nRender partial templates and expose render_partial to your view models.\n\n\nrender_partial()\n\nRender a partial template to an HTML fragment.\n\nextend_model()\n\nAdd render_partial to a view model so templates can call it.",
+    "crumbs": [
+      "API Reference",
+      "API Index"
+    ]
   },
   {
-    "objectID": "changelog.html",
-    "href": "changelog.html",
-    "title": "Changelog",
-    "section": "",
-    "text": "This changelog is generated automatically from GitHub Releases."
+    "objectID": "reference/index.html#exceptions",
+    "href": "reference/index.html#exceptions",
+    "title": "API Reference",
+    "section": "Exceptions",
+    "text": "Exceptions\n\nErrors raised by the library.\n\n\nPartialsException\n\nRaised when chameleon_partials is configured or used incorrectly.",
+    "crumbs": [
+      "API Reference",
+      "API Index"
+    ]
   },
   {
-    "objectID": "changelog.html#section",
-    "href": "changelog.html#section",
-    "title": "Changelog",
-    "section": "[0.2.0] - 2026-06-10",
-    "text": "[0.2.0] - 2026-06-10\n\nAdded\n\nGoogle-style docstrings, complete type annotations, and runnable usage examples for the public API (register_extensions, render_partial, extend_model, PartialsException) and the internal HTML wrapper.\nPEP 561 py.typed marker, so type checkers consume the package’s inline type annotations; the package checks clean under ty and pyrefly, which join the dev requirements.\nDocumentation site rendered from those docstrings with Great Docs, published at https://mkennedy.codes/docs/chameleon-partials/. Includes scripts/build_docs.py and scripts/serve_docs.py; the built site is committed in docs/, and great-docs joins the dev extra (skipped automatically on Python &lt; 3.11).\nProject URLs in the package metadata for the PyPI sidebar — Issues, Changelog, and Funding (GitHub Sponsors) — alongside the existing Homepage, Repository, and Documentation links.\nPyramid BeforeRender middleware pattern, documented in the README and wired into the example app, so views do not have to add render_partial to every model by hand.\nTest suite (tests/test_rendering.py) covering bare renders, partials with data, layouts, nested (recursive) partials, and error conditions.\nPytest configuration ([tool.pytest.ini_options], testpaths = [\"tests\"]) so a bare pytest from the repo root runs only the package’s tests instead of erroring while collecting the standalone example/ app’s suite (which needs Pyramid and WebTest).\nThis changelog.\n\n\n\nChanged\n\nPackaging migrated from setup.py to a PEP 621 pyproject.toml. The version stays single-sourced in chameleon_partials/__init__.py and dependencies in requirements*.txt (read dynamically), so the built wheel is unchanged aside from added project URLs.\nRaised the minimum supported Python from 3.6 to 3.9 (3.6-3.8 are end-of-life and match no supported Chameleon release). Trove classifiers now cover Python 3.9-3.14, and the development status is Production/Stable.\n\n\n\nFixed\n\nregister_extensions no longer marks the extension as registered when registration fails. The flag used to be set before the template folder was validated, so a failed call left the library flagged as registered and a later retry with the default cache_init=True silently did nothing. Failed registrations can now simply be retried. (Behavior change.)\nextend_model’s type annotation now accepts None (Optional[Dict[str, Any]]), matching its documented and actual behavior.\nRuff’s target-version is now py39 to match requires-python (was py313), so Ruff won’t rewrite code into newer-only idioms that would break on Python 3.9.\nREADME accuracy: the Pyramid startup snippet now imports Configurator, the listing snippet matches the example app’s template (span, not div), and several typos were corrected: “incredible easy”, “subtitle of author”, “them middleware”, and “veiws” (#2, thanks @hodgesd)."
+    "objectID": "reference/extend_model.html#parameters",
+    "href": "reference/extend_model.html#parameters",
+    "title": "extend_model()",
+    "section": "Parameters",
+    "text": "Parameters\n\n\nmodel: Optional[Dict[str, Any]]\n\nThe view model dictionary to extend. None is treated as an empty model.",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "extend_model"
+    ]
+  },
+  {
+    "objectID": "reference/extend_model.html#returns",
+    "href": "reference/extend_model.html#returns",
+    "title": "extend_model()",
+    "section": "Returns",
+    "text": "Returns\n\n\n Dict[str, Any]\n\nThe same dictionary with a render_partial key added, or a new dictionary when model is None.",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "extend_model"
+    ]
+  },
+  {
+    "objectID": "reference/extend_model.html#raises",
+    "href": "reference/extend_model.html#raises",
+    "title": "extend_model()",
+    "section": "Raises",
+    "text": "Raises\n\n\n PartialsException\n\nIf model is not a dictionary (and not None).",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "extend_model"
+    ]
+  },
+  {
+    "objectID": "reference/extend_model.html#examples",
+    "href": "reference/extend_model.html#examples",
+    "title": "extend_model()",
+    "section": "Examples",
+    "text": "Examples\nimport chameleon_partials\n\nmodel = {'name': 'Sarah'}\nmodel = chameleon_partials.extend_model(model)\n# model['render_partial'] is now callable from the template.",
+    "crumbs": [
+      "API Reference",
+      "Rendering partials",
+      "extend_model"
+    ]
+  },
+  {
+    "objectID": "package-info.html",
+    "href": "package-info.html",
+    "title": "Package Info",
+    "section": "",
+    "text": "Summary\n\nRequires: Python &gt;=3.10\nRuntime Dependencies: 0\nTotal unique dependencies: 0"
   },
   {
     "objectID": "index.html",
@@ -159,30 +262,68 @@
     "text": "Troubleshooting\nEvery error you can hit in normal use, with its cause and fix, is on the Troubleshooting page: rendering before registration, Template not found, NameError: render_partial, markup that shows up escaped, and template edits that do not appear."
   },
   {
-    "objectID": "package-info.html",
-    "href": "package-info.html",
-    "title": "Package Info",
+    "objectID": "changelog.html",
+    "href": "changelog.html",
+    "title": "Changelog",
     "section": "",
-    "text": "Summary\n\nRequires: Python &gt;=3.10\nRuntime Dependencies: 0\nTotal unique dependencies: 0"
+    "text": "This changelog is generated automatically from GitHub Releases."
   },
   {
-    "objectID": "reference/extend_model.html",
-    "href": "reference/extend_model.html",
-    "title": "extend_model()",
+    "objectID": "changelog.html#section",
+    "href": "changelog.html#section",
+    "title": "Changelog",
+    "section": "[0.2.0] - 2026-06-10",
+    "text": "[0.2.0] - 2026-06-10\n\nAdded\n\nGoogle-style docstrings, complete type annotations, and runnable usage examples for the public API (register_extensions, render_partial, extend_model, PartialsException) and the internal HTML wrapper.\nPEP 561 py.typed marker, so type checkers consume the package’s inline type annotations; the package checks clean under ty and pyrefly, which join the dev requirements.\nDocumentation site rendered from those docstrings with Great Docs, published at https://mkennedy.codes/docs/chameleon-partials/. Includes scripts/build_docs.py and scripts/serve_docs.py; the built site is committed in docs/, and great-docs joins the dev extra (skipped automatically on Python &lt; 3.11).\nProject URLs in the package metadata for the PyPI sidebar — Issues, Changelog, and Funding (GitHub Sponsors) — alongside the existing Homepage, Repository, and Documentation links.\nPyramid BeforeRender middleware pattern, documented in the README and wired into the example app, so views do not have to add render_partial to every model by hand.\nTest suite (tests/test_rendering.py) covering bare renders, partials with data, layouts, nested (recursive) partials, and error conditions.\nPytest configuration ([tool.pytest.ini_options], testpaths = [\"tests\"]) so a bare pytest from the repo root runs only the package’s tests instead of erroring while collecting the standalone example/ app’s suite (which needs Pyramid and WebTest).\nThis changelog.\n\n\n\nChanged\n\nPackaging migrated from setup.py to a PEP 621 pyproject.toml. The version stays single-sourced in chameleon_partials/__init__.py and dependencies in requirements*.txt (read dynamically), so the built wheel is unchanged aside from added project URLs.\nRaised the minimum supported Python from 3.6 to 3.9 (3.6-3.8 are end-of-life and match no supported Chameleon release). Trove classifiers now cover Python 3.9-3.14, and the development status is Production/Stable.\n\n\n\nFixed\n\nregister_extensions no longer marks the extension as registered when registration fails. The flag used to be set before the template folder was validated, so a failed call left the library flagged as registered and a later retry with the default cache_init=True silently did nothing. Failed registrations can now simply be retried. (Behavior change.)\nextend_model’s type annotation now accepts None (Optional[Dict[str, Any]]), matching its documented and actual behavior.\nRuff’s target-version is now py39 to match requires-python (was py313), so Ruff won’t rewrite code into newer-only idioms that would break on Python 3.9.\nREADME accuracy: the Pyramid startup snippet now imports Configurator, the listing snippet matches the example app’s template (span, not div), and several typos were corrected: “incredible easy”, “subtitle of author”, “them middleware”, and “veiws” (#2, thanks @hodgesd)."
+  },
+  {
+    "objectID": "license.html",
+    "href": "license.html",
+    "title": "License",
     "section": "",
-    "text": "Add render_partial to a view model so templates can call it.\n\n\nUsage\nSource\n\n\nextend_model(model)\n\n\nUse this in frameworks where a view returns a model dictionary (for example FastAPI) and you need render_partial available inside the template. For Pyramid, prefer the BeforeRender middleware shown in the README instead. Any existing render_partial key in the model is replaced.\n\n\nParameters\n\n\nmodel: Optional[Dict[str, Any]]\n\nThe view model dictionary to extend. None is treated as an empty model.\n\n\n\n\n\nReturns\n\n\n Dict[str, Any]\n\nThe same dictionary with a render_partial key added, or a new dictionary when model is None.\n\n\n\n\n\nRaises\n\n\n PartialsException\n\nIf model is not a dictionary (and not None).\n\n\n\n\n\nExamples\nimport chameleon_partials\n\nmodel = {'name': 'Sarah'}\nmodel = chameleon_partials.extend_model(model)\n# model['render_partial'] is now callable from the template.",
+    "text": "▶\n    License features — MIT License\n\n\n\n\n\nPermissions\n\nCommercial use\nModification\nDistribution\nPrivate use\n\n\nConditions\n\nLicense and copyright notice\n\n\nLimitations\n\nLiability\nWarranty\n\n\n\n\nMIT License\n\nCopyright (c) 2021 Michael Kennedy\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  {
+    "objectID": "reference/PartialsException.html#examples",
+    "href": "reference/PartialsException.html#examples",
+    "title": "PartialsException",
+    "section": "Examples",
+    "text": "Examples\nimport chameleon_partials\n\ntry:\n    chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah')\nexcept chameleon_partials.PartialsException:\n    # register_extensions() has not been called yet; do that at startup.\n    raise\nexcept ValueError:\n    # Chameleon's own error: the template file is missing or outside the folder.\n    raise",
     "crumbs": [
       "API Reference",
-      "Rendering partials",
-      "extend_model"
+      "Exceptions",
+      "PartialsException"
     ]
   },
   {
-    "objectID": "reference/register_extensions.html",
-    "href": "reference/register_extensions.html",
+    "objectID": "reference/register_extensions.html#parameters",
+    "href": "reference/register_extensions.html#parameters",
     "title": "register_extensions()",
-    "section": "",
-    "text": "Register chameleon_partials with Chameleon so partials can be rendered.\n\n\nUsage\nSource\n\n\nregister_extensions(template_folder, auto_reload=False, cache_init=True)\n\n\nCall this once during application startup, before any template is rendered. It builds a Chameleon PageTemplateLoader rooted at template_folder and stores it in module-level state that render_partial uses to locate templates. Registration is process-wide and is not guarded by a lock, so call it from normal single-threaded startup code rather than from concurrent request handlers.\n\n\nParameters\n\n\ntemplate_folder: str\n\nPath to the root folder containing your Chameleon templates (with a partials subfolder by convention). Must be an existing directory. Partials are later looked up by path relative to this folder.\n\nauto_reload: bool = False\n\nWhen True, Chameleon reloads a template from disk whenever the file changes. Useful during development; leave False in production.\n\ncache_init: bool = True\n\nWhen True (the default), calling this again after a previous successful registration is a no-op, which makes repeated startup calls safe. Pass False to force re-registration, for example to point at a different template folder in tests.\n\n\n\n\n\nRaises\n\n\n PartialsException\n\nIf template_folder is empty or is not an existing directory.\n\n\n\n\n\nExamples\nimport chameleon_partials\n\n# At startup; use auto_reload=True while developing.\nchameleon_partials.register_extensions('path/to/templates', auto_reload=True)",
+    "section": "Parameters",
+    "text": "Parameters\n\n\ntemplate_folder: str\n\nPath to the root folder containing your Chameleon templates (with a partials subfolder by convention). Must be an existing directory. Partials are later looked up by path relative to this folder.\n\nauto_reload: bool = False\n\nWhen True, Chameleon reloads a template from disk whenever the file changes. Useful during development; leave False in production.\n\ncache_init: bool = True\n\nWhen True (the default), calling this again after a previous successful registration is a no-op, which makes repeated startup calls safe. Pass False to force re-registration, for example to point at a different template folder in tests.",
+    "crumbs": [
+      "API Reference",
+      "Setup",
+      "register_extensions"
+    ]
+  },
+  {
+    "objectID": "reference/register_extensions.html#raises",
+    "href": "reference/register_extensions.html#raises",
+    "title": "register_extensions()",
+    "section": "Raises",
+    "text": "Raises\n\n\n PartialsException\n\nIf template_folder is empty or is not an existing directory.",
+    "crumbs": [
+      "API Reference",
+      "Setup",
+      "register_extensions"
+    ]
+  },
+  {
+    "objectID": "reference/register_extensions.html#examples",
+    "href": "reference/register_extensions.html#examples",
+    "title": "register_extensions()",
+    "section": "Examples",
+    "text": "Examples\nimport chameleon_partials\n\n# At startup; use auto_reload=True while developing.\nchameleon_partials.register_extensions('path/to/templates', auto_reload=True)",
     "crumbs": [
       "API Reference",
       "Setup",

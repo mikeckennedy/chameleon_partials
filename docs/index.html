@@ -2,12 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<style>html:not(.theme-loaded){visibility:hidden}html:not(.theme-loaded) body{visibility:hidden;opacity:0}</style>
+<noscript><style>html:not(.theme-loaded),html:not(.theme-loaded) body{visibility:visible!important;opacity:1!important}</style></noscript>
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks. (There is also a Jinja2/Flask version here.)">
 
-<title>Chameleon Partials | Chameleon Partials</title>
+<title>Chameleon Partials</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Chameleon Partials", "description": "Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks.", "codeRepository": "https://github.com/mikeckennedy/chameleon_partials", "license": "https://opensource.org/licenses/MIT", "url": "https://mkennedy.codes/docs/chameleon-partials", "documentation": "https://mkennedy.codes/docs/chameleon-partials", "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python"}}</script>
+<meta property="og:type" content="website">
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,10 +83,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9411a706d08770b9e0c434f3159337ed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-80fa9186231ac81bbb96b2930892fdc2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,42 +116,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script async="" src="https://uma.mkennedy.codes/script.js" data-website-id="fc9b6770-3b44-4073-944e-4a4f0e79f66a"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'termshow.css'}));</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox-compare.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox-compare.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script>document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:(document.querySelector('meta[name="quarto:offset"]')||{content:''}).content+'gd-lightbox-annotate.css'}));</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'gd-lightbox-annotate.js';s.defer=true;document.head.appendChild(s);})();</script>
-<script src="theme-init.js"></script>
+<link rel="stylesheet" href="./gd-lightbox.css">
+<script defer="" src="./gd-lightbox.js"></script>
+<link rel="stylesheet" href="./gd-lightbox-compare.css">
+<script defer="" src="./gd-lightbox-compare.js"></script>
+<link rel="stylesheet" href="./gd-lightbox-annotate.css">
+<script defer="" src="./gd-lightbox-annotate.js"></script>
+<meta name="gd-wide-layout" data-default="normal" data-min-viewport="1600">
+<style id="gd-wide-layout-vars">:root{--gd-wide-content-scale:1.5;--gd-wide-sidebar-scale:1.2;}</style>
+<script src="./theme-init.js"></script>
+<style>:root{--gd-nav-prefix-api:"API";--gd-nav-prefix-cli:"CLI";--gd-nav-prefix-mcp:"MCP";}</style>
+<link rel="canonical" href="https://mkennedy.codes/docs/chameleon-partials/">
+<meta property="og:url" content="https://mkennedy.codes/docs/chameleon-partials/">
+<link rel="alternate" type="text/markdown" href="index.md">
 
 
-  <link rel="canonical" href="https://mkennedy.codes/docs/chameleon-partials/">
-  <meta name="description" content="Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks.">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "Chameleon Partials",
-  "description": "Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks.",
-  "codeRepository": "https://github.com/mikeckennedy/chameleon_partials",
-  "license": "https://opensource.org/licenses/MIT",
-  "url": "https://mkennedy.codes/docs/chameleon-partials",
-  "documentation": "https://mkennedy.codes/docs/chameleon-partials",
-  "programmingLanguage": {
-    "@type": "ComputerLanguage",
-    "name": "Python"
-  }
-}
-</script>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Chameleon Partials | Chameleon Partials">
-  <meta property="og:description" content="Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks.">
-  <meta property="og:url" content="https://mkennedy.codes/docs/chameleon-partials">
-  <meta property="og:site_name" content="Chameleon Partials">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Chameleon Partials | Chameleon Partials">
-  <meta name="twitter:description" content="Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks.">
+<meta property="og:title" content="Chameleon Partials">
+<meta property="og:description" content="Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks. (There is also a Jinja2/Flask version here.)">
+<meta property="og:site_name" content="Chameleon Partials">
+<meta name="twitter:title" content="Chameleon Partials">
+<meta name="twitter:description" content="Simple reuse of partial HTML page templates in the Chameleon template language for Python web frameworks. (There is also a Jinja2/Flask version here.)">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed gd-homepage quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -180,15 +170,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <span class="nav-link">
-<div id="github-widget" data-owner="mikeckennedy" data-repo="chameleon_partials" data-stars="16" data-forks="1"></div>
-    </span>
+    <a class="nav-link" href="https://github.com/mikeckennedy/chameleon_partials"> 
+<span class="menu-text"><span id="repository-widget" data-provider="github" data-label="GitHub" data-url="https://github.com/mikeckennedy/chameleon_partials" data-issues-url="https://github.com/mikeckennedy/chameleon_partials/issues" data-requests-url="https://github.com/mikeckennedy/chameleon_partials/pulls" data-releases-url="https://github.com/mikeckennedy/chameleon_partials/releases" data-fork-url="https://github.com/mikeckennedy/chameleon_partials/fork" data-public-api="https://api.github.com/repos/mikeckennedy/chameleon_partials" data-stars="16" data-forks="1"></span></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class=""></div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -213,7 +202,7 @@ section.level2:first-of-type > h2:first-child,
 }
 </style>
 
-<div class="no-row-height column-margin column-container"><div class="">
+<div class="no-row-height column-margin column-container"><div class="gd-homepage-sidebar">
 <section id="links" class="level3">
 <h3 class="anchored" data-anchor-id="links">Links</h3>
 <p><a href="https://pypi.org/project/chameleon_partials/">View on PyPI<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/chameleon_partials">Browse source code<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/chameleon_partials/issues">Issues<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/mikeckennedy/chameleon_partials/blob/main/CHANGELOG.md">Changelog<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br> <a href="https://github.com/sponsors/mikeckennedy">Funding<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.05em; margin-left: 0em; margin-top: 0.1em;" viewbox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><br></p>
@@ -256,7 +245,7 @@ section.level2:first-of-type > h2:first-child,
 <h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
 <p>Full documentation lives at <a href="https://mkennedy.codes/docs/chameleon-partials/">mkennedy.codes/docs/chameleon-partials</a>. The user guide expands each section of this README:</p>
 <ul>
-<li><a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/getting-started.html">Getting started</a>: install, register the template folder, wire <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a> into your framework, render a first fragment.</li>
+<li><a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/getting-started.html">Getting started</a>: install, register the template folder, wire <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a> into your framework, render a first fragment.</li>
 <li><a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/writing-partials.html">Writing partials</a>: how paths resolve, the model, nesting, loops, METAL layouts, rendering from Python, and choosing partials safely.</li>
 <li><a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/testing.html">Testing</a>: a pytest fixture for the one-time registration and what the error types promise.</li>
 <li><a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/troubleshooting.html">Troubleshooting</a>: every error you can hit in normal use, its cause, and the fix.</li>
@@ -301,7 +290,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        chameleon_partials.register_extensions(folder, auto_reload<span class="op">=</span><span class="va">True</span>, cache_init<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> config.make_wsgi_app()</span></code></pre></div>
-<p>Set <code>auto_reload=True</code> while developing so template edits show up without a restart, and leave it at the default <code>False</code> in production. Calling <a href="reference/register_extensions.html#chameleon_partials.register_extensions" class="gdls-link gdls-code">register_extensions</a> again after it has succeeded does nothing, so repeated startup calls are safe (see <a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/testing.html">Testing</a> for pointing tests at their own folder).</p>
+<p>Set <code>auto_reload=True</code> while developing so template edits show up without a restart, and leave it at the default <code>False</code> in production. Calling <a href="./reference/register_extensions.html#chameleon_partials.register_extensions" class="gdls-link gdls-code">register_extensions</a> again after it has succeeded does nothing, so repeated startup calls are safe (see <a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/testing.html">Testing</a> for pointing tests at their own folder).</p>
 <p>Next, you define your main HTML (Chameleon) templates as usual. Then define your partial templates. I recommend locating and naming them accordingly:</p>
 <pre><code>├── templates
 │&nbsp;&nbsp; ├── errors
@@ -330,7 +319,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ot">       class</span><span class="op">=</span><span class="st">"author"</span><span class="dt">&gt;</span>${ video.author }<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"views"</span><span class="dt">&gt;</span>${ "{:,}".format(video.views) } views<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>Now you see the <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial()</a> method. It takes the subpath into the templates folder and any model data passed in as keyword arguments. The path is always relative to the registered folder, even when the call is inside another partial. It returns an <code>HTML</code> object that Chameleon inserts unescaped; read its <code>html_text</code> attribute when you need the string, for example in a test or an HTMX response.</p>
+<p>Now you see the <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial()</a> method. It takes the subpath into the templates folder and any model data passed in as keyword arguments. The path is always relative to the registered folder, even when the call is inside another partial. It returns an <code>HTML</code> object that Chameleon inserts unescaped; read its <code>html_text</code> attribute when you need the string, for example in a test or an HTMX response.</p>
 <p>We can finally generate the list of video blocks as follows:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"video"</span><span class="ot"> tal:repeat</span><span class="op">=</span><span class="st">"v videos"</span><span class="dt">&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    ${ render_partial('shared/partials/video_square.pt', video=v) }</span>
@@ -339,14 +328,14 @@ section.level2:first-of-type > h2:first-child,
 </section>
 <section id="choosing-partials-safely" class="level2">
 <h2 class="anchored" data-anchor-id="choosing-partials-safely">Choosing Partials Safely</h2>
-<p>Choose the partial in your code, never from request data. <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial()</a> refuses a name that would reach outside the registered template folder (an absolute path, a <code>..</code> out of the folder, or a <code>package:path</code> spec), but a request that picks the fragment should still be mapped to a name you wrote rather than used to build the path:</p>
+<p>Choose the partial in your code, never from request data. <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial()</a> refuses a name that would reach outside the registered template folder (an absolute path, a <code>..</code> out of the folder, or a <code>package:path</code> spec), but a request that picks the fragment should still be mapped to a name you wrote rather than used to build the path:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>PARTIALS <span class="op">=</span> {<span class="st">'card'</span>: <span class="st">'shared/partials/video_square.pt'</span>, <span class="st">'row'</span>: <span class="st">'shared/partials/video_row.pt'</span>}</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>html <span class="op">=</span> render_partial(PARTIALS[request.params[<span class="st">'style'</span>]], video<span class="op">=</span>video)</span></code></pre></div>
-<p>Pass the model as named keyword arguments too. Spreading a request’s parameters into it (<code>render_partial(name, **request.params)</code>) lets a parameter replace a name the template relies on, including <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a> itself.</p>
+<p>Pass the model as named keyword arguments too. Spreading a request’s parameters into it (<code>render_partial(name, **request.params)</code>) lets a parameter replace a name the template relies on, including <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a> itself.</p>
 </section>
 <section id="the-view-methods" class="level2">
 <h2 class="anchored" data-anchor-id="the-view-methods">The View Methods</h2>
-<p>In order to share the <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial()</a> function with your template, you’ll need to pass it along to the template with your model (dictionary).</p>
+<p>In order to share the <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial()</a> function with your template, you’ll need to pass it along to the template with your model (dictionary).</p>
 <p>If you are using the <strong>Pyramid web framework</strong>, you can add this file as middleware. Just drop it into your <code>views</code> folder:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># views/partials_middleware.py</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyramid.events <span class="im">import</span> subscriber, BeforeRender</span>
@@ -357,19 +346,19 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="at">@subscriber</span>(BeforeRender)</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add_global(event):</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    event[<span class="st">'render_partial'</span>] <span class="op">=</span> chameleon_partials.render_partial</span></code></pre></div>
-<p>For other frameworks using Chameleon (e.g.&nbsp;FastAPI), you can add <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a> to the resulting dictionary. We’ve built a simple function to keep this fool-proof:</p>
+<p>For other frameworks using Chameleon (e.g.&nbsp;FastAPI), you can add <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a> to the resulting dictionary. We’ve built a simple function to keep this fool-proof:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>chameleon_partials.extend_model(model)</span></code></pre></div>
-<p>Here’s a typical view method that uses <a href="reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a>, notice the use of extending the model before passing it to the template (the example app’s views skip this because the middleware above handles it):</p>
+<p>Here’s a typical view method that uses <a href="./reference/render_partial.html#chameleon_partials.render_partial" class="gdls-link gdls-code">render_partial</a>, notice the use of extending the model before passing it to the template (the example app’s views skip this because the middleware above handles it):</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@view_config</span>(route_name<span class="op">=</span><span class="st">'listing'</span>, renderer<span class="op">=</span><span class="st">'demo_chameleon_partials:templates/home/listing.pt'</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> listing(_):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    videos <span class="op">=</span> video_service.all_videos()</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="bu">dict</span>(videos<span class="op">=</span>videos)</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> chameleon_partials.extend_model(model)</span></code></pre></div>
-<p>Again: If you are using Pyramid, use the middleware. Otherwise, use the <a href="reference/extend_model.html#chameleon_partials.extend_model" class="gdls-link gdls-code">extend_model()</a> method or something similar to the middleware in your framework.</p>
+<p>Again: If you are using Pyramid, use the middleware. Otherwise, use the <a href="./reference/extend_model.html#chameleon_partials.extend_model" class="gdls-link gdls-code">extend_model()</a> method or something similar to the middleware in your framework.</p>
 </section>
 <section id="testing" class="level2">
 <h2 class="anchored" data-anchor-id="testing">Testing</h2>
-<p>Partials are plain functions over plain files, so tests need no web framework. Register the test template folder in a fixture and reset the registration flag afterwards, because a second <a href="reference/register_extensions.html#chameleon_partials.register_extensions" class="gdls-link gdls-code">register_extensions()</a> call is a no-op by default:</p>
+<p>Partials are plain functions over plain files, so tests need no web framework. Register the test template folder in a fixture and reset the registration flag afterwards, because a second <a href="./reference/register_extensions.html#chameleon_partials.register_extensions" class="gdls-link gdls-code">register_extensions()</a> call is a no-op by default:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@pytest.fixture</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> registered_extension():</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    folder <span class="op">=</span> (Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">'test_templates'</span>).as_posix()</span>
@@ -381,7 +370,7 @@ section.level2:first-of-type > h2:first-child,
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_render_with_data(registered_extension):</span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    html <span class="op">=</span> chameleon_partials.render_partial(<span class="st">'render/with_data.pt'</span>, name<span class="op">=</span><span class="st">'Sarah'</span>, age<span class="op">=</span><span class="dv">32</span>)</span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="st">'&lt;span&gt;Your name is Sarah and age is 32&lt;/span&gt;'</span> <span class="kw">in</span> html.html_text</span></code></pre></div>
-<p>The <a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/testing.html">Testing</a> page covers the error contract: <a href="reference/PartialsException.html#chameleon_partials.PartialsException" class="gdls-link gdls-code">PartialsException</a> is raised for misuse only, and Chameleon’s own errors (such as the <code>ValueError</code> for a missing template) pass through unchanged.</p>
+<p>The <a href="https://mkennedy.codes/docs/chameleon-partials/user-guide/testing.html">Testing</a> page covers the error contract: <a href="./reference/PartialsException.html#chameleon_partials.PartialsException" class="gdls-link gdls-code">PartialsException</a> is raised for misuse only, and Chameleon’s own errors (such as the <code>ValueError</code> for a missing template) pass through unchanged.</p>
 </section>
 <section id="troubleshooting" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
@@ -809,28 +798,37 @@ section.level2:first-of-type > h2:first-child,
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
-<div class="nav-footer-center">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
 <p>Developed by <a href="https://talkpython.fm"><strong>Michael&nbsp;Kennedy</strong></a>.<br>Site created with <strong>Great&nbsp;Docs</strong>.</p>
 </div>
-</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
 </footer>
-<script src="github-widget.js"></script>
-<script src="sidebar-wrap.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'sidebar-float.js';document.body.appendChild(s);})();</script>
-<script src="sidebar-filter.js"></script>
-<script src="dark-mode-toggle.js"></script>
-<script src="back-to-top.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'on-this-page.js';document.body.appendChild(s);})();</script>
-<script src="keyboard-nav.js"></script>
-<script src="copy-code.js"></script>
-<script src="details.js"></script>
-<script src="mermaid-renderer.js"></script>
-<script src="tooltips.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'color-swatch.js';document.body.appendChild(s);})();</script>
-<script src="responsive-tables.js"></script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'video-embed.js';document.body.appendChild(s);})();</script>
-<script>(function(){var s=document.createElement('script');var m=document.querySelector('meta[name="quarto:offset"]');s.src=(m?m.content:'')+'termshow.js';document.body.appendChild(s);})();</script>
-<script src="navbar-widgets.js"></script>
+<script src="./repository-widget.js"></script>
+<script src="./copy-page.js"></script>
+<script src="./sidebar-wrap.js"></script>
+<script src="./sidebar-float.js"></script>
+<script src="./sticky-sidebars.js"></script>
+<script src="./sidebar-filter.js"></script>
+<script src="./dark-mode-toggle.js"></script>
+<script src="./back-to-top.js"></script>
+<script src="./on-this-page.js"></script>
+<script src="./wide-layout.js"></script>
+<script src="./keyboard-nav.js"></script>
+<script src="./copy-code.js"></script>
+<script src="./heading-anchors.js"></script>
+<script src="./details.js"></script>
+<script src="./mermaid-renderer.js"></script>
+<script src="./tooltips.js"></script>
+<script src="./color-swatch.js"></script>
+<script src="./responsive-tables.js"></script>
+<script src="./video-embed.js"></script>
+<script src="./navbar-widgets.js"></script>
 
 
 

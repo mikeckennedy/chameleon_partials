@@ -1,7 +1,6 @@
 # Package Info
 
-
-# Summary
+## Summary
 
 - **Requires:** Python `>=3.10`
 - **Runtime Dependencies:** 0

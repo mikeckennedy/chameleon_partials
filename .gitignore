@@ -141,3 +141,6 @@ dmypy.json
 docs/build-timings.json
 uv.lock
 .DS_Store
+/docs-source/_quarto/
+/docs-source/_site/
+/docs-source/.cache/

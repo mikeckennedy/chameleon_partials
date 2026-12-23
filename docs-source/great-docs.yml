@@ -44,11 +44,11 @@ mcp:
 # The agent skill is hand-written. great-docs copies the file verbatim to skill.md,
 # .well-known/agent-skills/<name>/SKILL.md, .well-known/skills/default/SKILL.md, and lists it
 # in .well-known/agent-skills/index.json (name and description come from its frontmatter).
-# Edit skills/chameleon-partials/SKILL.md, never the copies under docs/.
+# Edit docs-source/skills/chameleon-partials/SKILL.md, never the copies under docs/.
 skill:
   file: skills/chameleon-partials/SKILL.md
 
-# The user guide is auto-discovered from user_guide/ at the repo root. index.qmd comes first
+# The user guide is auto-discovered from user_guide/, beside this file. index.qmd comes first
 # and the other pages are ordered by their numeric filename prefix, which is stripped from
 # the published URL (01-getting-started.qmd -> user-guide/getting-started.html).
 

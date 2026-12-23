@@ -2,8 +2,7 @@
 
 This page takes an app from nothing to a rendered fragment in four moves. It assumes a framework that already renders Chameleon templates, such as Pyramid with `pyramid_chameleon`, or FastAPI calling Chameleon directly. The snippets come from the demo video site, so the fragment we build is the YouTube thumbnail that every video card shares.
 
-
-# Move one: install
+## Move one: install
 
 ``` bash
 uv add chameleon-partials
@@ -13,8 +12,7 @@ pip install chameleon-partials
 
 Two spellings, and both matter. The distribution on PyPI is `chameleon-partials` with a hyphen. The module you import is `chameleon_partials` with an underscore. The package is pure Python and its only runtime dependency is Chameleon itself.
 
-
-# Move two: tell the library where the templates live
+## Move two: tell the library where the templates live
 
 The library needs to know one thing before it can do anything: the root folder of your Chameleon templates. Tell it once, at startup, before any template renders:
 
@@ -35,8 +33,7 @@ In a Pyramid app this call belongs in the `main` function that builds the WSGI a
 
 One more thing worth knowing now rather than later: once a call to [register_extensions](../reference/register_extensions.md#chameleon_partials.register_extensions) has succeeded, calling it again does nothing. That is on purpose, so an app that initialises twice does not rebuild its loader, and it is exactly the behaviour a test suite needs to know about. [Testing](testing.md) covers how to point tests at their own folder.
 
-
-# Move three: open the door for your templates
+## Move three: open the door for your templates
 
 A template can only call [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) if that name is in its model. Chameleon has no global namespace to drop it into, so you wire it once in whatever way your framework offers.
 
@@ -65,8 +62,7 @@ return chameleon_partials.extend_model(model)
 
 [extend_model](../reference/extend_model.md#chameleon_partials.extend_model) adds the [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) key to the dictionary you give it and returns that same dictionary. Hand it `None` and you get a fresh dictionary back.
 
-
-# Move four: write a fragment and render it
+## Move four: write a fragment and render it
 
 A partial is a plain Chameleon template holding a piece of HTML. No layout, no `<html>` element, no `metal:define-macro`. Here is the thumbnail, as it lives in the demo app:
 
@@ -83,7 +79,9 @@ It uses two names, `video` and `classes`. Nothing in the file says where those c
 Now render it. From a page template, or from inside another partial, call [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) in a `${ }` expression. The first argument is the path relative to the registered folder, and the keyword arguments are the fragment's model:
 
 ``` html
-[${ render_partial('shared/partials/video_image.pt', video=video, classes=[]) }](https://www.youtube.com/watch?v=${ video.id })
+<a href="https://www.youtube.com/watch?v=${ video.id }" target="_blank">
+    ${ render_partial('shared/partials/video_image.pt', video=video, classes=[]) }
+</a>
 ```
 
 Reload the page and the thumbnail is there. Behind the scenes [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) looked the file up in the registered folder, rendered it with `video` and `classes` in scope, and returned an `HTML` object rather than a string. Chameleon notices the object's `__html__` method and inserts the markup as is. Had the function returned a plain string, Chameleon would have escaped it and you would be looking at a literal `<img` on the page. That small wrapper is what makes the whole thing feel native.

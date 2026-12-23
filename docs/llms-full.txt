@@ -12,33 +12,53 @@ register_extensions(template_folder: str, auto_reload: bool = False, cache_init:
 
 Register chameleon_partials with Chameleon so partials can be rendered.
 
+::: {.doc-text}
+
 Call this once during application startup, before any template is rendered. It builds a
 Chameleon `PageTemplateLoader` rooted at `template_folder` and stores it in module-level
 state that `render_partial` uses to locate templates. Registration is process-wide and is
 not guarded by a lock, so call it from normal single-threaded startup code rather than
 from concurrent request handlers.
+:::
 
-Args:
-    template_folder: Path to the root folder containing your Chameleon templates (with a
-        `partials` subfolder by convention). Must be an existing directory. Partials are
-        later looked up by path relative to this folder.
-    auto_reload: When `True`, Chameleon reloads a template from disk whenever the file
-        changes. Useful during development; leave `False` in production.
-    cache_init: When `True` (the default), calling this again after a previous
-        successful registration is a no-op, which makes repeated startup calls safe.
-        Pass `False` to force re-registration, for example to point at a different
-        template folder in tests.
+## Parameters {.doc-parameters}
 
-Raises:
-    PartialsException: If `template_folder` is empty or is not an existing directory.
+::: {.doc-definition-items}
+<code>[template_folder]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Examples:
-    ```python
-    import chameleon_partials
+:   Path to the root folder containing your Chameleon templates (with a
+    `partials` subfolder by convention). Must be an existing directory. Partials are
+    later looked up by path relative to this folder.
 
-    # At startup; use auto_reload=True while developing.
-    chameleon_partials.register_extensions('path/to/templates', auto_reload=True)
-    ```
+<code>[auto_reload]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[False]{.va}]{.doc-parameter-default}</code>
+
+:   When `True`, Chameleon reloads a template from disk whenever the file
+    changes. Useful during development; leave `False` in production.
+
+<code>[cache_init]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [bool]{.doc-parameter-annotation} [=]{.doc-parameter-default-sep .op} [[True]{.va}]{.doc-parameter-default}</code>
+
+:   When `True` (the default), calling this again after a previous
+    successful registration is a no-op, which makes repeated startup calls safe.
+    Pass `False` to force re-registration, for example to point at a different
+    template folder in tests.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [PartialsException]{.doc-parameter-annotation}</code>
+
+:   If `template_folder` is empty or is not an existing directory.
+:::
+
+## Examples {.doc-examples}
+
+```python
+import chameleon_partials
+
+# At startup; use auto_reload=True while developing.
+chameleon_partials.register_extensions('path/to/templates', auto_reload=True)
+```
 
 
 ## Rendering partials
@@ -46,80 +66,125 @@ Examples:
 Render partial templates and expose render_partial to your view models.
 
 
-render_partial(template_file: str, **template_data: Any) -> chameleon_partials.HTML
+render_partial(template_file: str, **template_data: Any) -> HTML
 
 Render a partial template to an HTML fragment.
+
+::: {.doc-text}
 
 Looks up `template_file` in the folder registered with `register_extensions` and renders
 it with the supplied keyword arguments as its model. `render_partial` is injected into the
 model automatically, so a partial can render further nested partials. The fragment is
 rendered as text (`str`); any `bytes` values in the model are decoded as UTF-8.
+:::
 
-Args:
-    template_file: Path to the partial, relative to the registered templates folder, for
-        example `shared/partials/video_image.pt`.
-    **template_data: Keyword arguments passed to the template as its model (the variables
-        the template can reference). Values may be any Python objects your template
-        expressions use. The name `encoding` is reserved and cannot be used; `translate`,
-        `target_language`, and `repeat` have special meaning to Chameleon.
+## Parameters {.doc-parameters}
 
-Returns:
-    An `HTML` wrapper whose `__html__` method yields the rendered markup as safe, pre-escaped HTML.
+::: {.doc-definition-items}
+<code>[template_file]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [str]{.doc-parameter-annotation}</code>
 
-Raises:
-    PartialsException: If `register_extensions` has not been called yet.
-    ValueError: Raised as Chameleon raises it for a missing file (`Template not found: ...`) when
-        `template_file` does not name a regular file under the registered folder: a missing file, a folder,
-        or a name that would reach outside the folder (an absolute path, a `..` out of the folder, or a
-        `package:path` spec).
+:   Path to the partial, relative to the registered templates folder, for
+    example `shared/partials/video_image.pt`.
 
-Note:
-    Surrounding whitespace is stripped and `./`, `//`, and a `..` that stays inside the folder are
-    normalized away, so every spelling of a file compiles and caches one template. Distinct case spellings
-    on a case-insensitive filesystem (macOS, Windows) still cache separately. The check that keeps a name
-    inside the folder is lexical, so a symlink inside the folder is still followed.
+<code>[**template_data]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Any]{.doc-parameter-annotation}</code>
 
-    Choose the partial in your code, never from request data. If a request picks the fragment, map the
-    request value to a name you wrote (`PARTIALS = {'card': 'partials/card.pt'}`) instead of building the
-    path from it, and pass the model as named keyword arguments rather than spreading a request's
-    parameters into it (`render_partial(name, **request.params)` lets a parameter replace a name the
-    template relies on, such as `render_partial` itself).
+:   Keyword arguments passed to the template as its model (the variables
+    the template can reference). Values may be any Python objects your template
+    expressions use. The name `encoding` is reserved and cannot be used; `translate`,
+    `target_language`, and `repeat` have special meaning to Chameleon.
+:::
 
-Examples:
-    ```python
-    import chameleon_partials
+## Returns {.doc-returns}
 
-    chameleon_partials.register_extensions('path/to/templates')
-    html = chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah', age=32)
-    print(html.html_text)
-    ```
+::: {.doc-definition-items}
+<code> [HTML]{.doc-parameter-annotation}</code>
 
-extend_model(model: Dict[str, Any] | None) -> Dict[str, Any]
+:   An `HTML` wrapper whose `__html__` method yields the rendered markup as safe, pre-escaped HTML.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [PartialsException]{.doc-parameter-annotation}</code>
+
+:   If `register_extensions` has not been called yet.
+
+<code> [ValueError]{.doc-parameter-annotation}</code>
+
+:   Raised as Chameleon raises it for a missing file (`Template not found: ...`) when
+    `template_file` does not name a regular file under the registered folder: a missing file, a folder,
+    or a name that would reach outside the folder (an absolute path, a `..` out of the folder, or a
+    `package:path` spec).
+:::
+
+## Note {.doc-note}
+
+Surrounding whitespace is stripped and `./`, `//`, and a `..` that stays inside the folder are
+normalized away, so every spelling of a file compiles and caches one template. Distinct case spellings
+on a case-insensitive filesystem (macOS, Windows) still cache separately. The check that keeps a name
+inside the folder is lexical, so a symlink inside the folder is still followed.
+
+Choose the partial in your code, never from request data. If a request picks the fragment, map the
+request value to a name you wrote (`PARTIALS = {'card': 'partials/card.pt'}`) instead of building the
+path from it, and pass the model as named keyword arguments rather than spreading a request's
+parameters into it (`render_partial(name, **request.params)` lets a parameter replace a name the
+template relies on, such as `render_partial` itself).
+
+## Examples {.doc-examples}
+
+```python
+import chameleon_partials
+
+chameleon_partials.register_extensions('path/to/templates')
+html = chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah', age=32)
+print(html.html_text)
+```
+
+extend_model(model: Optional[Dict[str, Any]]) -> Dict[str, Any]
 
 Add `render_partial` to a view model so templates can call it.
+
+::: {.doc-text}
 
 Use this in frameworks where a view returns a model dictionary (for example FastAPI) and
 you need `render_partial` available inside the template. For Pyramid, prefer the
 `BeforeRender` middleware shown in the README instead. Any existing `render_partial` key
 in the model is replaced.
+:::
 
-Args:
-    model: The view model dictionary to extend. `None` is treated as an empty model.
+## Parameters {.doc-parameters}
 
-Returns:
-    The same dictionary with a `render_partial` key added, or a new dictionary when `model` is `None`.
+::: {.doc-definition-items}
+<code>[model]{.doc-parameter-name}[:]{.doc-parameter-annotation-sep} [Optional[Dict[str, Any]]]{.doc-parameter-annotation}</code>
 
-Raises:
-    PartialsException: If `model` is not a dictionary (and not `None`).
+:   The view model dictionary to extend. `None` is treated as an empty model.
+:::
 
-Examples:
-    ```python
-    import chameleon_partials
+## Returns {.doc-returns}
 
-    model = {'name': 'Sarah'}
-    model = chameleon_partials.extend_model(model)
-    # model['render_partial'] is now callable from the template.
-    ```
+::: {.doc-definition-items}
+<code> [Dict[str, Any]]{.doc-parameter-annotation}</code>
+
+:   The same dictionary with a `render_partial` key added, or a new dictionary when `model` is `None`.
+:::
+
+## Raises {.doc-raises}
+
+::: {.doc-definition-items}
+<code> [PartialsException]{.doc-parameter-annotation}</code>
+
+:   If `model` is not a dictionary (and not `None`).
+:::
+
+## Examples {.doc-examples}
+
+```python
+import chameleon_partials
+
+model = {'name': 'Sarah'}
+model = chameleon_partials.extend_model(model)
+# model['render_partial'] is now callable from the template.
+```
 
 
 ## Exceptions
@@ -127,28 +192,33 @@ Examples:
 Errors raised by the library.
 
 
-PartialsException
+PartialsException()
 
 Raised when chameleon_partials is configured or used incorrectly.
+
+::: {.doc-text}
 
 Examples include registering with a missing template folder, rendering a partial
 before calling `register_extensions`, or passing a non-dictionary model to
 `extend_model`. Errors raised by Chameleon itself, such as the `ValueError` for a
 missing template file, are propagated unchanged rather than wrapped in this type.
+:::
 
-Examples:
-    ```python
-    import chameleon_partials
+## Examples {.doc-examples}
 
-    try:
-        chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah')
-    except chameleon_partials.PartialsException:
-        # register_extensions() has not been called yet; do that at startup.
-        raise
-    except ValueError:
-        # Chameleon's own error: the template file is missing or outside the folder.
-        raise
-    ```
+```python
+import chameleon_partials
+
+try:
+    chameleon_partials.render_partial('shared/partials/user_card.pt', name='Sarah')
+except chameleon_partials.PartialsException:
+    # register_extensions() has not been called yet; do that at startup.
+    raise
+except ValueError:
+    # Chameleon's own error: the template file is missing or outside the folder.
+    raise
+```
+
 
 
 ----------------------------------------------------------------------

@@ -4,8 +4,7 @@ Template code has a reputation for being hard to test, and it is mostly earned: 
 
 There is one thing to know first, and it is the reason this page exists.
 
-
-# The one-shot registration, and the fixture that tames it
+## The one-shot registration, and the fixture that tames it
 
 [register_extensions](../reference/register_extensions.md#chameleon_partials.register_extensions) keeps its state in module globals, and with the default `cache_init=True`, a second call after a successful one is a no-op. In production that is a feature. In a test suite it is a trap: the first folder anyone registers wins for the rest of the session, and a test that registers a different folder will quietly keep rendering from the old one.
 
@@ -31,8 +30,7 @@ Resetting `has_registered_extensions` is all it takes. The next [register_extens
 
 A registration that raised, say because the folder does not exist, never sets the flag in the first place. That means a failed call can simply be retried once the path is fixed, and it means a typo in a fixture path fails loudly rather than leaving a half-registered module behind.
 
-
-# Asserting on markup
+## Asserting on markup
 
 With the fixture in place, a rendering test is three lines. Call the function, read `html_text`, look for the markup you expect:
 
@@ -44,8 +42,7 @@ def test_render_with_data(registered_extension):
 
 Nested partials need nothing extra, because [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) is injected into every partial's model. A test that renders the video card has also exercised the thumbnail inside it, which is usually what you want: test the card people see, not the pieces in isolation.
 
-
-# Testing the promises about errors
+## Testing the promises about errors
 
 The package makes two promises about errors, and tests can lean on both.
 
@@ -64,12 +61,10 @@ def test_not_registered():
 
 The second test is the one place the fixture must be absent. It has to run either before any fixture has registered a folder, or after one has reset the flag, which the fixture above guarantees.
 
-
-# Testing through the framework
+## Testing through the framework
 
 Unit tests on fragments catch most things, but they will not catch a `BeforeRender` subscriber that `config.scan()` never found. For that, one functional test through the real app is worth a dozen mocks. The demo app does it with WebTest in `example/tests/test_functional.py`: fetch the home page, assert that the thumbnail markup is in the body. If that passes, the subscriber ran, the layout rendered, the page filled the slot, the loop iterated, and two levels of partials did their job. Nothing in the package needs mocking; register the real template folder in the app factory exactly as production does.
 
-
-# auto_reload in tests
+## auto_reload in tests
 
 `auto_reload=True` tells Chameleon to check a template's modification time on each render and recompile when it changed. A test that writes template files on the fly needs it. A suite over a fixed set of template files does not, and the default `False` saves a stat call per render. The fixture above turns it on, which costs nothing noticeable and means a test can edit a template mid-run if it ever needs to.

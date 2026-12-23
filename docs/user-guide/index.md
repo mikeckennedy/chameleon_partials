@@ -14,8 +14,7 @@ Chameleon has no built-in answer to this. It has macros, which are good at layou
 
 The fragment is an ordinary Chameleon template living under a folder you register once at startup. It gets the keyword arguments as its model, it can call [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) itself to pull in smaller fragments, and the markup it produces is inserted unescaped, so the page sees HTML rather than a string of angle brackets. The video card becomes one file, and the thousands separator gets fixed once.
 
-
-# Where to go next
+## Where to go next
 
 - [Getting started](getting-started.md) takes an app from `pip install` to its first rendered fragment in four moves: install, register the folder, hand [render_partial](../reference/render_partial.md#chameleon_partials.render_partial) to your templates, and call it.
 - [Writing partials](writing-partials.md) is the rulebook. How a partial's path resolves (this is the one rule everyone trips on), how the model gets in, nesting, loops, METAL layouts, rendering a fragment straight from Python for HTMX, and why the request must never choose the file.
