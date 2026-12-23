@@ -21,3 +21,16 @@
 > Errors raised by the library.
 
 - [PartialsException](https://mkennedy.codes/docs/chameleon-partials/reference/PartialsException.html): Raised when chameleon_partials is configured or used incorrectly
+
+### User Guide
+
+- [User Guide](https://mkennedy.codes/docs/chameleon-partials/user-guide/index.html)
+- [Getting started](https://mkennedy.codes/docs/chameleon-partials/user-guide/getting-started.html)
+- [Writing partials](https://mkennedy.codes/docs/chameleon-partials/user-guide/writing-partials.html)
+- [Testing](https://mkennedy.codes/docs/chameleon-partials/user-guide/testing.html)
+- [Troubleshooting](https://mkennedy.codes/docs/chameleon-partials/user-guide/troubleshooting.html)
+
+### Agent Skill and Full Context
+
+- [Agent Skill (SKILL.md)](https://mkennedy.codes/docs/chameleon-partials/skill.md): how to use the package, in one page for AI agents
+- [Full Documentation (llms-full.txt)](https://mkennedy.codes/docs/chameleon-partials/llms-full.txt): the API reference and guide in one file
